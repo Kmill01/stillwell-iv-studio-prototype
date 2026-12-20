@@ -2,17 +2,23 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { services } from '@/lib/site-data'
-import { PageHero } from '@/components/site/section-intro'
+import { BookButton } from '@/components/site/book-button'
+import { PageHero, SectionIntro } from '@/components/site/section-intro'
 
 export const metadata: Metadata = {
   title: 'Services | Stillwell IV Studio',
-  description: 'Explore appointment options at Stillwell IV Studio. Every treatment is subject to clinical assessment.',
+  description:
+    'Explore sample appointment options at Stillwell IV Studio. Every treatment is subject to clinical assessment.',
 }
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="SERVICES" title="Appointments, clearly explained." copy="Every option starts with a conversation and clinical assessment. Prices shown are illustrative prototype pricing." />
+      <PageHero
+        eyebrow="SERVICES"
+        title="Appointments, clearly explained."
+        copy="Every option starts with a conversation and clinical assessment. Prices shown are sample prototype pricing."
+      />
       <section className="section container">
         <div className="service-grid">
           {services.map((service) => (
@@ -26,10 +32,25 @@ export default function ServicesPage() {
                   <span>${service.price}</span>
                 </div>
                 <p>{service.summary}</p>
-                <span className="text-link">View details <ArrowRight size={14} aria-hidden="true" /></span>
+                <span className="text-link">
+                  View details <ArrowRight size={14} aria-hidden="true" />
+                </span>
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="section expect-section">
+        <div className="container cta-band">
+          <SectionIntro
+            eyebrow="BOOKING PREVIEW"
+            title="Walk through the demo flow."
+            copy="Explore sample availability in America/Chicago. Nothing is reserved, charged, or sent."
+          />
+          <div className="cta-actions">
+            <BookButton serviceSlug={services[0].slug} />
+          </div>
         </div>
       </section>
     </>

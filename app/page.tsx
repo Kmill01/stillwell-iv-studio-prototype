@@ -1,118 +1,158 @@
 import Link from 'next/link'
-import { Check, HeartHandshake, Leaf, ShieldCheck, Sparkles, UserRound } from 'lucide-react'
-import { services, testimonials } from '@/lib/site-data'
+import { Check, Info, ShieldCheck } from 'lucide-react'
+import { services, whatToExpectSteps } from '@/lib/site-data'
 import { BookButton } from '@/components/site/book-button'
 import { FaqList } from '@/components/site/faq-list'
 import { MobileBookingBar } from '@/components/site/mobile-booking-bar'
 import { PrimaryLink } from '@/components/site/primary-button'
 import { SectionIntro } from '@/components/site/section-intro'
 
-const features = [
-  { Icon: HeartHandshake, title: 'Pre-treatment assessment', copy: 'Your visit begins with an assessment to determine whether treatment is appropriate.' },
-  { Icon: UserRound, title: 'Time for your questions', copy: 'Discuss the proposed treatment and what to expect before deciding whether to proceed.' },
-  { Icon: Leaf, title: 'A comfortable setting', copy: 'A calm space designed around your appointment.' },
-  { Icon: ShieldCheck, title: 'Aftercare guidance', copy: 'Receive guidance relevant to the treatment provided.' },
-]
-
-const steps = [
-  ['01', 'Clinical assessment', 'A clinician reviews whether treatment is appropriate.'],
-  ['02', 'Your appointment', 'If appropriate, your care team explains the treatment and what to expect before you decide whether to proceed.'],
-  ['03', 'Aftercare guidance', 'Receive instructions relevant to your appointment.'],
-]
-
 export default function HomePage() {
+  const coreService = services[0]
+
   return (
     <>
       <section className="hero container">
         <div className="hero-copy">
-          <span className="eyebrow">IV HYDRATION <i>•</i> AUSTIN, TEXAS</span>
-          <h1>IV hydration in a calm, comfortable setting.</h1>
-          <p>Understand your appointment, explore availability, and plan your visit to Stillwell IV Studio.</p>
+          <span className="eyebrow">
+            IV HYDRATION <i>•</i> AUSTIN, TEXAS <i>•</i> PROTOTYPE
+          </span>
+          <h1>IV hydration, with time for your questions.</h1>
+          <p>
+            Review what a visit includes, check sample pricing, and walk through our booking
+            preview for Stillwell IV Studio.
+          </p>
+
           <div className="hero-offer">
-            <strong>IV Hydration <i>·</i> $179</strong>
-            <span>Illustrative prototype pricing.</span>
+            <div className="hero-offer-primary">
+              <strong>{coreService.name}</strong>
+              <span className="hero-price">${coreService.price}</span>
+              <span className="hero-price-unit">per appointment</span>
+            </div>
+            <span className="hero-offer-note">Sample prototype pricing · subject to clinical assessment</span>
           </div>
+
           <div id="hero-cta" className="hero-actions">
-            <BookButton />
-            <Link href="/services" className="text-link">Explore services</Link>
+            <BookButton serviceSlug={coreService.slug} />
+            <Link href="/services" className="text-link">
+              Explore services
+            </Link>
           </div>
-          <small className="clinical-note">Treatment is subject to clinical assessment.</small>
+
+          <div className="demo-reassurance" role="note">
+            <Info size={15} strokeWidth={1.75} aria-hidden="true" />
+            <span>
+              <strong>Fictional clinic prototype:</strong> trying the demo does not reserve an
+              appointment, collect payment, or send your details.
+            </span>
+          </div>
         </div>
-        <div className="hero-image">
-          <img src={services[0].image} alt={services[0].imageAlt} />
+
+        <div className="hero-media">
+          <div className="hero-arch-frame">
+            <img src={coreService.image} alt={coreService.imageAlt} />
+          </div>
         </div>
       </section>
 
-      <section className="section container">
-        <SectionIntro title="One appointment. A clear care process." copy="Understand what your visit includes before you book. Treatment is subject to clinical assessment." />
-        <div className="feature-grid">
-          {features.map(({ Icon, title, copy }) => (
-            <article className="feature-card" key={title}>
-              <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section process-section">
+      <section className="section expect-section">
         <div className="container">
-          <SectionIntro eyebrow="WHAT TO EXPECT" title="A clear process, from arrival to aftercare." />
-          <div className="process-grid">
-            {steps.map(([num, title, copy]) => (
-              <article className="process-step" key={num}>
-                <span>{num}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+          <SectionIntro
+            eyebrow="WHAT TO EXPECT"
+            title="One clear process, from arrival to aftercare."
+            copy="Every visit follows three calm steps so you know what to expect before deciding whether to proceed."
+          />
 
-      <section className="section container">
-        <SectionIntro title="Care that feels clear and personal." copy="From your first question to your aftercare instructions, the experience matters." />
-        <div className="disclosure">Illustrative testimonials — fictional examples for design preview.</div>
-        <div className="testimonial-grid">
-          {testimonials.map((quote, i) => (
-            <blockquote key={quote}>
-              <Sparkles size={18} aria-hidden="true" />
-              <p>{`“${quote}”`}</p>
-              <cite>Fictional example <span>0{i + 1}</span></cite>
-            </blockquote>
-          ))}
+          <ol className="process-grid">
+            {whatToExpectSteps.map((step) => (
+              <li className="process-step" key={step.number}>
+                <span className="process-step-num" aria-hidden="true">
+                  {step.number}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.copy}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="care-placeholder-band" role="note">
+            <ShieldCheck size={18} strokeWidth={1.6} aria-hidden="true" />
+            <div>
+              <span className="placeholder-kicker">WHO PROVIDES CARE · DESIGN PLACEHOLDER</span>
+              <p>
+                Verified clinician names, qualifications, and clinical oversight details will be
+                published before launch. No credentials, reviews, or treatment outcomes are
+                invented in this prototype.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="section pricing-section">
         <div className="container">
-          <SectionIntro title="Clear pricing for your visit." />
+          <SectionIntro
+            eyebrow="SAMPLE PRICING"
+            title="Clear sample pricing for your visit."
+            copy="Single appointments with no membership or recurring commitment."
+          />
+
           <div className="pricing-card">
             <div className="pricing-main">
               <span className="eyebrow">THE IV HYDRATION VISIT</span>
-              <div className="big-price">$179 <small>per appointment</small></div>
-              <p>Illustrative prototype pricing</p>
+              <div className="big-price">
+                ${coreService.price} <small>per appointment</small>
+              </div>
+              <p className="pricing-note">Sample prototype pricing · requires confirmation before launch</p>
+
               <div className="included">
-                <strong>Included in this prototype offer</strong>
-                {services[0].includes.map((item) => (
-                  <span key={item}><Check size={14} aria-hidden="true" /> {item}.</span>
+                <strong>Included in this sample visit</strong>
+                {coreService.includes.map((item) => (
+                  <span key={item}>
+                    <Check size={16} aria-hidden="true" /> {item}
+                  </span>
                 ))}
               </div>
+
+              <div className="pricing-actions">
+                <BookButton serviceSlug={coreService.slug} />
+                <span className="pricing-guarantee-micro">
+                  Demo only — no reservation, charge, or personal details are sent.
+                </span>
+              </div>
             </div>
+
             <div className="pricing-policy">
-              <span className="policy-label">PROPOSED POLICY — REQUIRES BUSINESS APPROVAL</span>
-              <p>Under this proposed policy, the $179 appointment fee applies only if treatment proceeds. If the clinician determines treatment is unsuitable, no appointment fee is charged.</p>
-              <BookButton />
+              <span className="policy-label">PROPOSED POLICY · REQUIRES BUSINESS APPROVAL</span>
+              <div className="policy-content">
+                <h3>Assessment-first pricing</h3>
+                <p>
+                  Under this proposed policy, the ${coreService.price} appointment fee applies only
+                  if treatment proceeds. If a clinician determines treatment is unsuitable, no
+                  appointment fee would be charged.
+                </p>
+              </div>
+              <div className="policy-footer">
+                <small>
+                  Prototype terms for review. Treatment is subject to clinical assessment.
+                </small>
+              </div>
             </div>
           </div>
+
           <div className="guarantee">
             <Check size={18} aria-hidden="true" />
             <div>
               <span>PROPOSED SERVICE GUARANTEE</span>
               <h3>Know the price before you proceed.</h3>
-              <p>We explain the appointment price and any applicable charges before you agree to treatment. No additional charge is made without your approval.</p>
-              <small>Prototype policy for review. Clinical suitability and individual outcomes vary; treatment results are not guaranteed.</small>
+              <p>
+                We explain the appointment price and any applicable charges before you agree to
+                treatment. No additional charge is made without your approval.
+              </p>
+              <small>
+                Prototype policy for review. Clinical suitability and individual experiences vary;
+                no treatment outcomes are promised or guaranteed.
+              </small>
             </div>
           </div>
         </div>
@@ -120,16 +160,29 @@ export default function HomePage() {
 
       <section className="section faq-section container">
         <div className="faq-intro">
-          <SectionIntro title="Questions before you book?" copy="Understand the appointment, the price, and what happens next." />
+          <SectionIntro
+            eyebrow="FAQ"
+            title="Questions before you try the demo?"
+            copy="Plain answers on assessment, sample pricing, and what this prototype does."
+          />
         </div>
         <div className="faq-list">
           <FaqList />
-          <PrimaryLink href="/contact">Ask us a question</PrimaryLink>
-          <small>Demo only. Treatment is subject to clinical assessment.</small>
+          <div className="faq-footer-cta">
+            <PrimaryLink href="/contact" className="secondary">
+              Ask a demo question
+            </PrimaryLink>
+            <small>No-send demo. Treatment is subject to clinical assessment.</small>
+          </div>
         </div>
       </section>
 
-      <MobileBookingBar watchId="hero-cta" />
+      <MobileBookingBar
+        watchId="hero-cta"
+        serviceSlug={coreService.slug}
+        serviceName={coreService.name}
+        price={coreService.price}
+      />
     </>
   )
 }

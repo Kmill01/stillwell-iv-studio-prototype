@@ -7,9 +7,9 @@ import { SiteHeader } from '@/components/site/site-header'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Stillwell IV Studio | IV Hydration in Austin',
-  description: 'Understand your IV hydration appointment, explore sample availability, and plan your visit to Stillwell IV Studio.',
-  generator: 'v0.app',
+  title: 'Stillwell IV Studio | IV Hydration Prototype',
+  description:
+    'Fictional clinic prototype for Stillwell IV Studio. Review what an appointment includes, sample pricing, and an interactive demo booking flow.',
   icons: {
     icon: [
       {
@@ -30,12 +30,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  colorScheme: 'light',
+  themeColor: '#f8f7f2',
 }
+
+const isVercelDeployment = process.env.NODE_ENV === 'production' && process.env.VERCEL === '1'
 
 export default function RootLayout({
   children,
@@ -45,15 +44,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <BookingProvider>
           <div className="site-shell">
             <SiteHeader />
-            <main>{children}</main>
+            <main id="main-content" tabIndex={-1}>
+              {children}
+            </main>
             <SiteFooter />
           </div>
         </BookingProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-        <SpeedInsights />
+        {isVercelDeployment && <Analytics />}
+        {isVercelDeployment && <SpeedInsights />}
       </body>
     </html>
   )

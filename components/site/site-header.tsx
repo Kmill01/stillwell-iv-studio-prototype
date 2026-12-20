@@ -1,18 +1,38 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
-import { navLinks } from '@/lib/site-data'
+import { navLinks, services } from '@/lib/site-data'
 import { BookButton } from './book-button'
+import { useBooking } from './booking-provider'
 import { Brand } from './brand'
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const [menuOpen, setMenuOpen] = useState(false)
+  const { mobileMenuOpen, setMobileMenuOpen } = useBooking()
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => setMenuOpen(false), [pathname])
+  useEffect(() => {
+    setMobileMenuOpen(false)
+  }, [pathname, setMobileMenuOpen])
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [mobileMenuOpen, setMobileMenuOpen])
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
 
@@ -22,30 +42,53 @@ export function SiteHeader() {
         <Brand />
       </Link>
       <nav className="main-nav" aria-label="Main">
-        {navLinks.map((link) => (
-          <Link key={link.href} href={link.href} className={isActive(link.href) ? 'active' : undefined} aria-current={isActive(link.href) ? 'page' : undefined}>
-            {link.label}
-          </Link>
-        ))}
-      </nav>
-      <BookButton className="header-cta" />
-      <button
-        className="menu-toggle icon-button"
-        onClick={() => setMenuOpen((open) => !open)}
-        aria-expanded={menuOpen}
-        aria-controls="mobile-menu"
-        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-      >
-        {menuOpen ? <X /> : <Menu />}
-      </button>
-      {menuOpen && (
-        <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className={isActive(link.href) ? 'active' : undefined} aria-current={isActive(link.href) ? 'page' : undefined}>
+        {navLinks.map((link) => {
+          const active = isActive(link.href)
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={active ? 'active' : undefined}
+              aria-current={active ? 'page' : undefined}
+            >
               {link.label}
             </Link>
-          ))}
-          <BookButton />
+          )
+        })}
+      </nav>
+      <BookButton className="header-cta" serviceSlug={services[0].slug} />
+      <button
+        ref={toggleRef}
+        type="button"
+        data-mobile-menu-toggle="true"
+        className="menu-toggle icon-button"
+        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        aria-expanded={mobileMenuOpen}
+        aria-controls="mobile-menu"
+        aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+      >
+        {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+      </button>
+      {mobileMenuOpen && (
+        <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
+          {navLinks.map((link) => {
+            const active = isActive(link.href)
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={active ? 'active' : undefined}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            )
+          })}
+          <BookButton
+            serviceSlug={services[0].slug}
+            onClick={() => setMobileMenuOpen(false)}
+          />
         </nav>
       )}
     </header>
