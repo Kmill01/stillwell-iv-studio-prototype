@@ -1,42 +1,57 @@
 import Link from 'next/link'
-import { navLinks } from '@/lib/site-data'
+import { navLinks, services } from '@/lib/site-data'
 import { BookButton } from './book-button'
 import { Brand } from './brand'
 
 export function SiteFooter() {
+  const coreService = services[0]
+
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-columns">
           <div className="footer-brand">
             <Brand />
-            <p>IV hydration in a calm, comfortable setting.</p>
+            <p>IV hydration, with time for your questions. Fictional clinic prototype.</p>
           </div>
           <div>
             <span className="footer-label">EXPLORE</span>
             <nav className="footer-nav" aria-label="Footer">
               {navLinks.map((link) => (
-                <Link key={link.href} href={link.href}>{link.label}</Link>
+                <Link key={link.href} href={link.href}>
+                  {link.label}
+                </Link>
               ))}
             </nav>
           </div>
           <div>
             <span className="footer-label">LOCATION</span>
             <p>Austin, Texas</p>
-            <small>Verified address and opening hours will be added before launch.</small>
+            <small>
+              Design placeholder — verified address, hours, and clinician credentials will be
+              published before launch.
+            </small>
           </div>
         </div>
         <div className="footer-booking">
           <div>
-            <span className="eyebrow">PLAN YOUR VISIT</span>
-            <h3>IV Hydration <i>·</i> $179 <small>per appointment</small></h3>
-            <p>Illustrative prototype pricing. Treatment is subject to clinical assessment.</p>
+            <span className="eyebrow">BOOKING PREVIEW</span>
+            <h3>
+              {coreService.name} <i>·</i> ${coreService.price} <small>per appointment</small>
+            </h3>
+            <p>
+              Sample prototype pricing. Trying the demo does not reserve an appointment or take
+              payment.
+            </p>
           </div>
-          <BookButton />
+          <BookButton serviceSlug={coreService.slug} />
         </div>
         <div className="footer-bottom">
-          <span>Fictional business. Prototype only.</span>
-          <span>Prices, service details, provider information, and proposed policies require verification before launch.</span>
+          <span>Fictional business. Frontend demo prototype only.</span>
+          <span>
+            Sample pricing, service options, provider placeholders, and proposed policies require
+            verification before launch.
+          </span>
         </div>
       </div>
     </footer>

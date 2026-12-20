@@ -5,19 +5,39 @@ import { PageHero } from '@/components/site/section-intro'
 
 export const metadata: Metadata = {
   title: 'Contact | Stillwell IV Studio',
-  description: 'Get in touch with Stillwell IV Studio in Austin, Texas with questions about appointments, pricing, or what to expect.',
+  description:
+    'No-send demo contact page for the Stillwell IV Studio prototype. Verified clinic contact details will be published before launch.',
 }
 
 const details = [
-  { Icon: MapPin, label: 'Location', value: 'Austin, Texas', note: 'Verified address to be added before launch.' },
-  { Icon: Clock3, label: 'Hours', value: 'To be confirmed', note: 'Opening hours will be published before launch.' },
-  { Icon: Mail, label: 'Email', value: 'hello@stillwell.example', note: 'Fictional address for this prototype.' },
+  {
+    Icon: MapPin,
+    label: 'Location',
+    value: 'Austin, Texas',
+    note: 'Design placeholder — verified studio address will be published before launch.',
+  },
+  {
+    Icon: Clock3,
+    label: 'Hours',
+    value: 'To be confirmed',
+    note: 'Design placeholder — verified hours (America/Chicago) will be published before launch.',
+  },
+  {
+    Icon: Mail,
+    label: 'Email',
+    value: 'hello@stillwell.example',
+    note: 'Reserved example address — this prototype does not send or receive emails.',
+  },
 ]
 
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow="CONTACT" title="We're here to answer your questions." copy="Ask about appointments, pricing, or what to expect. We'll never ask for medical information through this form." />
+      <PageHero
+        eyebrow="CONTACT · NO-SEND DEMO"
+        title="Questions about the prototype?"
+        copy="This contact form validates fields locally for review only. Please do not enter real personal or medical information — nothing is sent or saved."
+      />
       <section className="section container contact-layout">
         <div className="contact-details">
           {details.map(({ Icon, label, value, note }) => (
